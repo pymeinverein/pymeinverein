@@ -44,6 +44,8 @@ async def test_member_lifecycle(demo_club: ClubClient) -> None:
 
     fetched = await club.members.get(created.id)
     assert fetched.phone == "0123 456"
+    assert fetched.edited_by  # the full name of the logged-in user
+    assert fetched.edited_at_date is not None
     assert fetched.email == "pymeinverein-test@example.org"  # not cleared
     assert fetched.address is not None
     assert fetched.address.city == "Anderstadt"

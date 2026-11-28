@@ -242,6 +242,11 @@ class Member(ApiModel):
 
     created_at: datetime | None = None
     updated_at: datetime | None = None
+    #: Full name of the user who edited the member last, as the web
+    #: application shows it ("Max Muster"); ``None`` if nobody has yet.
+    edited_by: str | None = None
+    #: When that edit happened.
+    edited_at_date: datetime | None = None
 
     @property
     def full_name(self) -> str:

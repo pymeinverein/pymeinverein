@@ -70,6 +70,13 @@ class RouteGroup:
     def __init__(self, state: MockState) -> None:
         self.state = state
 
+    def editor_name(self, request: web.Request) -> str | None:
+        """Full name of the logged-in user (what ``editedBy`` records)."""
+        scheme, _, token = request.headers.get("Authorization", "").partition(" ")
+        email = self.state.tokens.get(token) if scheme == "Bearer" else None
+        user = self.state.users.get(email) if email else None
+        return f"{user.first_name} {user.last_name}".strip() if user else None
+
     def register(self, router: web.UrlDispatcher) -> None:
         raise NotImplementedError
 

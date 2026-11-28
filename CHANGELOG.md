@@ -8,6 +8,8 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- Members: `edited_by` (full name of the user who edited the member last)
+  and `edited_at_date`, as the web application shows them.
 - Command line tool `scripts/meinverein.py`: list, export, show, create,
   update and delete members; overviews of clubs, lists, departments, roles,
   custom fields, rates, events, accounts, bookings, documents and reports;

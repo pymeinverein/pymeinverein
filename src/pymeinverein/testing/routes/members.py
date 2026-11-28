@@ -120,6 +120,7 @@ class MemberRoutes(RouteGroup):
         for key in ("birthday", "membershipBeginAt", "membershipEndAt"):
             member[key] = seed.iso_day(member.get(key))
         member["updatedAt"] = member["editedAtDate"] = now_iso()
+        member["editedBy"] = self.editor_name(request)
         return web.json_response({"clubMember": public(member)})
 
     async def delete_members(self, request: web.Request) -> web.Response:

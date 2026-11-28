@@ -212,7 +212,10 @@ async def test_update_keeps_everything_else(
 
     after = server.state.members[DEMO_CLUB_ID][ERIKA]
     changed = {key for key in after if after[key] != before.get(key)}
-    assert changed == {"phone", "notes", "updatedAt", "editedAtDate"}
+    assert changed == {"phone", "notes", "updatedAt", "editedAtDate", "editedBy"}
+    # Who edited it, as the web application shows it.
+    assert updated.edited_by == "Demo User"
+    assert updated.edited_at_date is not None
     # The mock clears the e-mail when it is missing from the body, like the real
     # API does - so this proves that the whole object was sent.
     assert after["email"] == "erika.beispiel@example.org"

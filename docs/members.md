@@ -23,6 +23,11 @@ board = await club.members.list(from_list="Vorstand")
 no_mail = await club.members.list(type="member", where=lambda m: not m.email)
 ```
 
+`member.edited_by` is the full name of the user who edited the member last
+(text, as the web application shows it, no user id), and
+`member.edited_at_date` is when that happened. Both are in the detail
+record and in list rows.
+
 ### Filters
 
 | Argument | Meaning |
